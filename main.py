@@ -1,6 +1,8 @@
 # Sistema de gestion de pedidos E-commerce
 # Autor: Jeronimo Valdes
 
+pedidos = []
+
 
 def mostrar_menu():
     print("\n====================================")
@@ -13,6 +15,67 @@ def mostrar_menu():
     print("====================================")
 
 
+def registrar_pedido():
+    print("\n--- REGISTRAR PEDIDO ---")
+
+    cliente = input("Nombre del cliente: ").strip()
+    producto = input("Nombre del producto: ").strip()
+
+    if not cliente or not producto:
+        print("Debe completar todos los campos.")
+        return
+
+    try:
+        cantidad = int(input("Cantidad de unidades: "))
+        precio = int(input("Precio de venta por unidad: "))
+        costo = int(input("Costo por unidad: "))
+        envio = int(input("Costo total del envio: "))
+
+        if cantidad <= 0 or precio <= 0 or costo < 0 or envio < 0:
+            print("Los valores ingresados no son validos.")
+            return
+
+        total = cantidad * precio
+
+        pedido = {
+            "cliente": cliente,
+            "producto": producto,
+            "cantidad": cantidad,
+            "precio": precio,
+            "costo": costo,
+            "envio": envio,
+            "total": total
+        }
+
+        pedidos.append(pedido)
+
+        print("\nPedido registrado exitosamente.")
+        print(f"Total del pedido: ${total:,}")
+
+    except ValueError:
+        print("Error: ingrese valores numericos enteros.")
+
+
+def consultar_pedidos():
+    print("\n--- PEDIDOS REGISTRADOS ---")
+
+    if not pedidos:
+        print("No hay pedidos registrados.")
+        return
+
+    for numero, pedido in enumerate(pedidos, start=1):
+        print("\n--------------------------------")
+        print(f"Pedido numero: {numero}")
+        print(f"Cliente: {pedido['cliente']}")
+        print(f"Producto: {pedido['producto']}")
+        print(f"Cantidad: {pedido['cantidad']}")
+        print(f"Precio unitario: ${pedido['precio']:,}")
+        print(f"Costo unitario: ${pedido['costo']:,}")
+        print(f"Envio: ${pedido['envio']:,}")
+        print(f"Total: ${pedido['total']:,}")
+        print("--------------------------------")
+
+
 def main():
     while True:
         mostrar_menu()
@@ -20,10 +83,10 @@ def main():
         opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
-            print("Registro de pedidos en desarrollo.")
+            registrar_pedido()
 
         elif opcion == "2":
-            print("Consulta de pedidos en desarrollo.")
+            consultar_pedidos()
 
         elif opcion == "3":
             print("Consulta de ganancias en desarrollo.")
