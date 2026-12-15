@@ -76,6 +76,40 @@ def consultar_pedidos():
         print("--------------------------------")
 
 
+def consultar_ganancias():
+    print("\n====================================")
+    print("       REPORTE DE VENTAS")
+    print("====================================")
+
+    if not pedidos:
+        print("No hay ventas registradas.")
+        return
+
+    total_ventas = 0
+    total_costos = 0
+    total_envios = 0
+    total_unidades = 0
+
+    for pedido in pedidos:
+        total_ventas += pedido["total"]
+        total_costos += pedido["costo"] * pedido["cantidad"]
+        total_envios += pedido["envio"]
+        total_unidades += pedido["cantidad"]
+
+    ganancia = total_ventas - total_costos - total_envios
+    margen = (ganancia / total_ventas) * 100
+
+    print(f"Pedidos registrados: {len(pedidos)}")
+    print(f"Unidades vendidas: {total_unidades}")
+    print(f"Total de ventas: ${total_ventas:,}")
+    print(f"Costo de mercancia: ${total_costos:,}")
+    print(f"Gastos de envio: ${total_envios:,}")
+    print("------------------------------------")
+    print(f"Ganancia estimada: ${ganancia:,}")
+    print(f"Margen de ganancia: {margen:.2f}%")
+    print("====================================")
+
+
 def main():
     while True:
         mostrar_menu()
@@ -89,7 +123,7 @@ def main():
             consultar_pedidos()
 
         elif opcion == "3":
-            print("Consulta de ganancias en desarrollo.")
+            consultar_ganancias()
 
         elif opcion == "4":
             print("Gracias por utilizar el sistema.")
